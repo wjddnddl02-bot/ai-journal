@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: oklch(97.3% 0.012 80);
+  --paper-raised: oklch(99% 0.008 80);
+  --ink: oklch(21% 0.018 265);
+  --ink-muted: oklch(46% 0.02 270);
+  --line: oklch(89% 0.014 80);
+  --accent: oklch(52% 0.16 275);
+  --accent-soft: oklch(93% 0.035 275);
+  --accent-strong: oklch(38% 0.15 275);
+
+  --space-section: clamp(4rem, 3rem + 5vw, 8rem);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-strong: var(--accent-strong);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01" 1;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.prose-post {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  line-height: 1.75;
+}
+
+.prose-post h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 2.5em;
+  margin-bottom: 0.7em;
+  letter-spacing: -0.01em;
+}
+
+.prose-post h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+}
+
+.prose-post p {
+  margin-top: 1.3em;
+  margin-bottom: 1.3em;
+}
+
+.prose-post a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-soft);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.prose-post a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.prose-post ul,
+.prose-post ol {
+  margin-top: 1.3em;
+  margin-bottom: 1.3em;
+  padding-left: 1.4em;
+}
+
+.prose-post li {
+  margin-top: 0.4em;
+}
+
+.prose-post ul > li {
+  list-style-type: disc;
+}
+
+.prose-post ol > li {
+  list-style-type: decimal;
+}
+
+.prose-post blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.2em;
+  margin: 1.8em 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+}
+
+.prose-post code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+}
+
+.prose-post pre {
+  background: var(--ink);
+  border-radius: 0.6em;
+  padding: 1.2em 1.4em;
+  overflow-x: auto;
+  margin: 1.8em 0;
+}
+
+.prose-post pre code {
+  background: transparent;
+  color: oklch(94% 0.01 80);
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.prose-post img {
+  border-radius: 0.6em;
+  margin: 1.8em 0;
+}
+
+.prose-post hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2.5em 0;
 }
